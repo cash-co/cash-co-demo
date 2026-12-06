@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>CASH.CO — Demo Dashboard</title>
+<style>
+:root{--gold:#e5bd69;--muted:#aaa;--panel:#151515;--line:#40341d}
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f7f4ed;font-family:Arial,Helvetica,sans-serif}
+header{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;background:#111;border-bottom:1px solid var(--line);position:sticky;top:0}
+.logo{font-weight:900;font-size:25px;letter-spacing:1px;color:var(--gold)}
+.logo span{color:#fff}
+.pill{font-size:11px;border:1px solid #66552f;color:var(--gold);padding:6px 9px;border-radius:20px}
+main{max-width:720px;margin:auto;padding:20px}
+.hero{text-align:center;padding:28px 8px 20px}
+.hero .eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px}
+h1{font-size:34px;margin:12px 0 8px}
+.hero p,.muted{color:var(--muted);line-height:1.5}
+.card{background:linear-gradient(145deg,#191919,#101010);border:1px solid var(--line);border-radius:16px;padding:19px;margin:14px 0}
+.card h2,.card h3{margin:0 0 12px;color:var(--gold)}
+.balance{font-size:36px;font-weight:800;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{font-size:23px;font-weight:700}
+.btn{width:100%;border:0;border-radius:10px;padding:14px;background:var(--gold);color:#17120a;font-size:15px;font-weight:700;margin-top:10px;cursor:pointer}
+.btn.secondary{background:#242424;color:#f4e7c7;border:1px solid #514326}
+.notice{border:1px solid #66552f;background:#211b10;border-radius:12px;padding:14px;color:#e8d6ad;font-size:13px;line-height:1.5}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+nav button{background:#171717;border:1px solid #393027;color:#eee;border-radius:9px;padding:12px 5px}
+section[hidden]{display:none}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #302a20;padding:12px 0;color:#ddd}
+footer{text-align:center;color:#777;font-size:12px;padding:25px 10px}
+@media(max-width:420px){h1{font-size:29px}.balance{font-size:31px}.grid{gap:9px}}
+</style>
+</head>
+<body>
+<header><div class="logo">CASH<span>.CO</span></div><div class="pill">DEMO PROJECT</div></header>
+<main>
+<div class="hero"><div class="eyebrow">WELCOME TO YOUR DEMO</div><h1>Simple. Clear. Digital.</h1><p>A sample dashboard to explore a finance-style website design.</p></div>
+<div class="notice"><strong>DEMO ONLY — NOT REAL MONEY.</strong><br>All balances and activity below are fictional examples. No deposits, withdrawals, investment or guaranteed returns are available.</div>
+<section id="dashboard">
+<div class="card"><h3>Sample wallet balance</h3><div class="balance">₹10,000.00</div><div class="muted">Fictional sample balance</div></div>
+<div class="grid">
+<div class="card"><h3>Sample activity</h3><div class="stat">₹500</div><div class="muted">Illustrative only</div></div>
+<div class="card"><h3>Demo plans</h3><div class="stat">03</div><div class="muted">No purchase available</div></div>
+</div>
+</section>
+<nav aria-label="Demo sections">
+<button onclick="showSection('dashboard')">Dashboard</button>
+<button onclick="showSection('plans')">Demo plans</button>
+<button onclick="showSection('history')">History</button>
+</nav>
+<section id="plans" hidden>
+<div class="card"><h2>Demo plan A</h2><p class="muted">Example layout only. No payment or returns.</p><button class="btn secondary" onclick="demoMessage()">View example</button></div>
+<div class="card"><h2>Demo plan B</h2><p class="muted">Example layout only. No payment or returns.</p><button class="btn secondary" onclick="demoMessage()">View example</button></div>
+<div class="card"><h2>Demo plan C</h2><p class="muted">Example layout only. No payment or returns.</p><button class="btn secondary" onclick="demoMessage()">View example</button></div>
+</section>
+<section id="history" hidden>
+<div class="card"><h2>Sample history</h2><div class="row"><span>Example entry</span><span>₹500</span></div><div class="row"><span>Example entry</span><span>₹250</span></div><p class="muted">These are fictional entries, not actual transactions.</p></div>
+</section>
+<div class="card"><h3>Explore the demo</h3><p class="muted">Use the tabs above to switch between sample dashboard, plans and history.</p><button class="btn" onclick="showSection('dashboard')">Back to dashboard</button></div>
+</main>
+<footer>© 2026 CASH.CO · Demo website</footer>
+<script>
+function showSection(id){
+  ['dashboard','plans','history'].forEach(s=>document.getElementById(s).hidden=(s!==id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function demoMessage(){alert('Demo only. No real payment, investment or earning is available.');}
+</script>
+</body>
+</html>
